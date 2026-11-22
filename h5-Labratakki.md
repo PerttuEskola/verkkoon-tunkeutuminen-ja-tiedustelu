@@ -35,8 +35,8 @@ Seuraavaksi avataan H3 node ``xterm h3`` ja laitetaan pakettien välitys pääll
 
 <img width="504" height="366" alt="image" src="https://github.com/user-attachments/assets/12a27f0d-03a2-4daf-a2c4-fddb9744983a" />
 
-Lisätään NAT sääntö joka ohjaa tcp liikenteen ssh portista 22 h3 porttiin 22 ``iptables -t nat -A PREROUTING -p tcp --dport 22 -j REDIRECT --toport 22
-``
+Lisätään NAT sääntö joka ohjaa tcp liikenteen ssh portista 22 h3 porttiin 22 ``iptables -t nat -A PREROUTING -p tcp --dport 22 -j REDIRECT --toport 22``
+
 <img width="478" height="48" alt="image" src="https://github.com/user-attachments/assets/bfea0a7b-435b-4ecd-a8b2-31115ae0913b" />
 
 Käynnistetään paketinkaappaus ``tcpdump –i h3-eth0 –w arp-p.pcap &``
@@ -95,6 +95,7 @@ Avasin H1 ja H2 xtermillä.
 
 
 Nyt H1 kuuntelee verkkoa ja näkee H2 pinggit. 
+
 <img width="1160" height="352" alt="image" src="https://github.com/user-attachments/assets/eb4dac95-8686-4b98-ba17-9d1f92d1cba3" />
 
 Tämä demonstroi, että ICMP-protokollassa ei ole todennusta. Kuka tahansa, joka näkee liikenteen, voi väärentää vastauksia ja syöttää vääriä tietoja.
@@ -107,16 +108,19 @@ Ajetaan seuraavat komennot
 - H2, ``python tcp_client.py``
 
 Jolloin H2 ottaa TCP yhteyden H1:lle, ja näemme sen ``Hello from host 2``
+
 <img width="1268" height="348" alt="image" src="https://github.com/user-attachments/assets/91cbb6c0-93b0-4346-8d3e-a09db54e8122" />
 
 - H3, ``python sniff_tcp_session.py``
 
 Voimme kuunnella tätä keskustelua H3:lla.
+
 <img width="672" height="348" alt="image" src="https://github.com/user-attachments/assets/557ae792-46f8-450d-8f9b-fe8df4e4795b" />
 
--H3, ``python tcp_hijack.py``
+- H3, ``python tcp_hijack.py``
 
 Osa tästä edellä katsoitusta keskustelusta on peräsin itse H3:lta vaikka käikki näyttävät tulevan ja menevän samoihin osoitteisiin.
+
 <img width="644" height="262" alt="image" src="https://github.com/user-attachments/assets/da523343-c752-4cea-a177-edd57da3f53a" />
 
 Jos hyökkääjä (H3) näkee liikenteen, se voi kaapata oikeat numerot ja ottaa jo auki olevan yhteyden haltuunsa tai syöttää siihen omaa dataa.
